@@ -45,3 +45,48 @@ https://qiita.com/api/v2/access_tokens
 
 ＊認証系はやりながら行う
 
+## 動作系
+`コメント`
+POST
+https://qiita.com/api/v2/items/記事ID/imported_comments HTTP/1.1
+Content-Type: application/json
+Host: api.example.com
+
+{
+  "body": "# Example",
+  "user_id": "yaotti",
+  "created_at": "2000-01-01T00:00:00+00:00",
+  "updated_at": "2000-01-01T00:00:00+00:00"
+}
+
+`タグをフォロー`
+PUT
+https://qiita.com/api/v2/tags/タグ名/following
+
+`タグのフォローを外す`
+DELETE
+https://qiita.com/api/v2/tags/タグ名/following (URLは上記と同じ)
+
+`ユーザーをフォロー`
+PUT
+https://qiita.com/api/v2/users/ユーザー名/following
+
+`ユーザーのフォローを外す`
+DELETE
+https://qiita.com/api/v2/users/ユーザー名/following (URLは上記と同じ)
+
+`投稿をストック`
+PUT
+https://qiita.com/api/v2/items/記事ID/stock
+
+`投稿のストックを外す`
+DELETE
+https://qiita.com/api/v2/items/記事ID/stock (URLは上記と同じ)
+
+`いいね追加`
+PUT
+https://qiita.com/api/v2/items/記事ID/likes
+
+`いいねを削除`
+DELETE
+https://qiita.com/api/v2/items/記事ID/likes (URLは上記と同じ)
